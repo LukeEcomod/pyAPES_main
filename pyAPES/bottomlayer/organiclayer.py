@@ -268,8 +268,8 @@ class OrganicLayer(object):
                                             )
             
         else: # self.layer_type == 'litter'
-            cflx = self.Carbon.respiration(states['water_content'],
-                                           states['temperature'])
+            cflx = self.Carbon.respiration(temperature=states['temperature'],
+                                           volumetric_water=states['water_content'])
             cflx.update({'internal_co2': -999.0,
                          'conductance_co2': -999.0
                          })
