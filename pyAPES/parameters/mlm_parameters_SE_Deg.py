@@ -234,7 +234,7 @@ snow = {
 soil_respiration = {
     'r10': 2.5, # base rate (bulk heterotrophic + autotrophic) [umol m-2 (ground) s-1]
     'q10': 2.0, # temperature sensitivity [-]
-    'moisture_coeff': [3.11, 2.42],  # moisture response; Moyano et al. 2013 Eq. 1 "generic"
+    'moisture_coeff': [3.11, -2.42],  # moisture response; Moyano et al. 2013 Eq. 1 "generic"
     'beta': 1.0 # exponential decay for potential soil respiration depth profile
 }
 
