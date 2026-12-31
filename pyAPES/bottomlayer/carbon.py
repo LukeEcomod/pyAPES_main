@@ -565,7 +565,7 @@ class SoilRespiration(object):
         # unrestricted respiration rate
         fT = np.power(self.q10, (T - 10.0) / 10.0)
         
-        # generic eq. 4 from Moyano et al. 2013 Soil. Biochem. Cycl. f = 3.11 * S + 2.42 * S^2
+        # generic eq. 1 from Moyano et al. 2013 Soil. Biochem. Cycl. f = 3.11 * S - 2.42 * S^2
         S = vol_water / porosity # relative liquid water content
         S = np.maximum(0.0, np.minimum(1.0, S))
 
