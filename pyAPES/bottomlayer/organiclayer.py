@@ -464,11 +464,11 @@ class OrganicLayer(object):
                 LEdemand = LATENT_HEAT * gv * (es - forcing['h2o'])
 
                 if LEdemand > 0:
-                    LE = min(LEdemand, LATENT_HEAT * max_evaporation_rate)
+                    LE = min(LEdemand, LATENT_HEAT / MOLAR_MASS_H2O * max_evaporation_rate)
                     if iter_no > 100:
-                        LE = 0.1 * LATENT_HEAT * max_evaporation_rate 
+                        LE = 0.1 * LATENT_HEAT / MOLAR_MASS_H2O * max_evaporation_rate
                 else: # condensation
-                    LE = max(LEdemand, LATENT_HEAT * max_condensation_rate) 
+                    LE = max(LEdemand, LATENT_HEAT / MOLAR_MASS_H2O * max_condensation_rate) 
 
                 Told = Ts.copy()
 
@@ -496,13 +496,13 @@ class OrganicLayer(object):
                 LEdemand = LATENT_HEAT * gv * (es - forcing['h2o'])
 
                 if LEdemand > 0:
-                    LE = min(LEdemand, LATENT_HEAT * max_evaporation_rate) 
+                    LE = min(LEdemand, LATENT_HEAT / MOLAR_MASS_H2O * max_evaporation_rate) 
                     # logger.info(f'LEdemand: {LEdemand}; max evaporation rate: {LATENT_HEAT*max_evaporation_rate}')
                     if iter_no > 100:
-                        LE = 0.1 * LATENT_HEAT * max_evaporation_rate
+                        LE = 0.1 * LATENT_HEAT / MOLAR_MASS_H2O * max_evaporation_rate
                 
                 else: # condensation
-                    LE = max(LEdemand, LATENT_HEAT * max_condensation_rate)
+                    LE = max(LEdemand, LATENT_HEAT / MOLAR_MASS_H2O * max_condensation_rate)
 
                 Te =  0.5 * (Ta + Ts)
 
